@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://bu4gliusfb8fo"]
+
+[ext_resource type="Script" uid="uid://0tq3youeegxp" path="res://ui/VictoryScreen.gd" id="1_f88p8"]
+[ext_resource type="FontFile" uid="uid://c53jjy1doelt" path="res://ui/IMMORTAL.ttf" id="2_6j8wp"]
+
+[node name="VictoryScreen" type="Control" unique_id=1452080571]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_f88p8")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1214844332]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.08516509, 0.12975648, 0.15205833, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=299416014]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_right = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=77221832]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1420134684]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9490196, 0.7882353, 0.29803923, 1)
+theme_override_fonts/font = ExtResource("2_6j8wp")
+theme_override_font_sizes/font_size = 64
+text = "Victory!"
+horizontal_alignment = 1
+
+[node name="PlayAgainButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1251605256]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.9490196, 0.7882353, 0.29803923, 1)
+theme_override_fonts/font = ExtResource("2_6j8wp")
+text = "Play Again"
+
+[node name="MenuButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=95181300]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.9490196, 0.7882353, 0.29803923, 1)
+theme_override_fonts/font = ExtResource("2_6j8wp")
+text = "Main Menu"
+
+[node name="QuitButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1188354546]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.9490196, 0.7882353, 0.29803923, 1)
+theme_override_fonts/font = ExtResource("2_6j8wp")
+text = "Quit"

@@ -1,6 +1,6 @@
 extends Control
 
-## Path to the main playable level scene (update if Gabe names the main scene differently) (can be done in inspector)
+## Path to the main playable level scene (update if the main scene is named differently) (can be done in inspector)
 @export_file("*.tscn") var main_game_scene: String = "res://GameScene.tscn"
 
 @onready var start_button: Button = $CenterContainer/VBoxContainer/StartButton
