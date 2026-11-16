@@ -1,0 +1,100 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://demo/test_arena.gd" id="1_test"]
+[ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="2_player"]
+[ext_resource type="Script" path="res://demo/dummy_enemy.gd" id="3_enemy"]
+[ext_resource type="Script" path="res://demo/health_pickup.gd" id="4_health"]
+[ext_resource type="Script" path="res://demo/damage_spikes.gd" id="5_spikes"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_top"]
+size = Vector2(960, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_side"]
+size = Vector2(24, 540)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pillar"]
+size = Vector2(80, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_enemy"]
+size = Vector2(32, 32)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pickup"]
+radius = 14.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_spikes"]
+size = Vector2(92, 44)
+
+[node name="PlayerTest" type="Node2D"]
+script = ExtResource("1_test")
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(0, 0)
+
+[node name="WallTop" type="StaticBody2D" parent="."]
+position = Vector2(0, -258)
+collision_layer = 1
+collision_mask = 0
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallTop"]
+shape = SubResource("RectangleShape2D_top")
+
+[node name="WallBottom" type="StaticBody2D" parent="."]
+position = Vector2(0, 258)
+collision_layer = 1
+collision_mask = 0
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallBottom"]
+shape = SubResource("RectangleShape2D_top")
+
+[node name="WallLeft" type="StaticBody2D" parent="."]
+position = Vector2(-468, 0)
+collision_layer = 1
+collision_mask = 0
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallLeft"]
+shape = SubResource("RectangleShape2D_side")
+
+[node name="WallRight" type="StaticBody2D" parent="."]
+position = Vector2(468, 0)
+collision_layer = 1
+collision_mask = 0
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallRight"]
+shape = SubResource("RectangleShape2D_side")
+
+[node name="StonePillar" type="StaticBody2D" parent="."]
+position = Vector2(130, -90)
+collision_layer = 1
+collision_mask = 0
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StonePillar"]
+shape = SubResource("RectangleShape2D_pillar")
+
+[node name="PracticeEnemy" type="StaticBody2D" parent="." groups=["enemies"]]
+position = Vector2(170, 80)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("3_enemy")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PracticeEnemy"]
+shape = SubResource("RectangleShape2D_enemy")
+
+[node name="HealthPickup" type="Area2D" parent="."]
+position = Vector2(-75, 155)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("4_health")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HealthPickup"]
+shape = SubResource("CircleShape2D_pickup")
+
+[node name="DamageSpikes" type="Area2D" parent="."]
+position = Vector2(-175, -75)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("5_spikes")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageSpikes"]
+shape = SubResource("RectangleShape2D_spikes")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="StatusLabel" type="Label" parent="CanvasLayer"]
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 1150.0
+offset_bottom = 42.0
+theme_override_colors/font_color = Color(0.97, 0.95, 0.78, 1)
+theme_override_font_sizes/font_size = 17
+text = "SHADOWBOUND PLAYER TEST"
