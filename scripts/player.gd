@@ -24,6 +24,7 @@ var _cooldown_remaining: float = 0.0
 var _attack_flash_remaining: float = 0.0
 var _invulnerability_remaining: float = 0.0
 var _attack_shape: CircleShape2D = CircleShape2D.new()
+var _walk_time: float = 0.0
 
 
 func _ready() -> void:
@@ -58,6 +59,7 @@ func _physics_process(delta: float) -> void:
     var direction: Vector2 = Vector2(horizontal, vertical).limit_length(1.0)
     velocity = direction * move_speed
     if direction.length_squared() > 0.0:
+        _walk_time += delta * 10.0
         facing_direction = direction.normalized()
     move_and_slide() # Uses the CollisionShape2D to prevent walking through walls.
 
@@ -117,15 +119,109 @@ func heal(amount: int) -> bool:
 
 
 func _draw() -> void:
-    # Placeholder art; Member 4 can replace this with a Sprite2D later.
-    var body_color: Color = Color("698cd0")
-    if is_dead:
-        body_color = Color("50505c")
-    elif _invulnerability_remaining > 0.0 and int(_invulnerability_remaining * 12.0) % 2 == 0:
-        body_color.a = 0.35
-    draw_circle(Vector2.ZERO, 13.0, Color("17293d"))
-    draw_circle(Vector2.ZERO, 11.0, body_color)
-    draw_circle(facing_direction * 6.0, 3.0, Color("eaf5ff"))
-    draw_circle(facing_direction * 7.0, 1.6, Color("17293d"))
+    # Small top-down dungeon rogue. Everything is drawn in code: no sprite or
+    # external art files to import. The scene and collision shape are unchanged.
+    # The design rotates to match the player's current movement direction.
+    var facing_angle: float = facing_direction.angle() - PI / 2.0
+
+    # Ground shadow stays below the character to make the shape readable.
+    draw_circle(Vector2(1, 7), 15.0, Color(0.03, 0.02, 0.07, 0.30))
+    draw_set_transform(Vector2.ZERO, facing_angle)
+
+    var step: float = sin(_walk_time) * 2.0 if velocity.length_squared() > 10.0 else 0.0
+    var ink: Color = Color("151422")
+    var cloak_edge: Color = Color("392647")
+    var cloak: Color = Color("483052")
+    var armor: Color = Color("555b6c")
+    var silver: Color = Color("a8aaba")
+    var purple: Color = Color("b56df8")
+    var glow: Color = Color("e4c3ff")
+
+    # Boots, visible below the cape; subtle alternating walking animation.
+    draw_colored_polygon(PackedVector2Array([
+        Vector2(-11, 10 + step), Vector2(-3, 10 + step),
+        Vector2(-3, 21 + step), Vector2(-11, 21 + step)
+    ]), ink)
+    draw_colored_polygon(PackedVector2Array([
+        Vector2(3, 10 - step), Vector2(11, 10 - step),
+        Vector2(11, 21 - step), Vector2(3, 21 - step)
+    ]), ink)
+    draw_line(Vector2(-10, 17 + step), Vector2(-4, 17 + step), Color("806771"), 2.0)
+    draw_line(Vector2(4, 17 - step), Vector2(10, 17 - step), Color("806771"), 2.0)
+
+    # Hooded cloak: dark purple trim and a torn lower hem.
+    draw_colored_polygon(PackedVector2Array([
+        Vector2(-12, -12), Vector2(-18, 4), Vector2(-16, 19),
+        Vector2(-10, 15), Vector2(-4, 21), Vector2(0, 16),
+        Vector2(5, 20), Vector2(12, 14), Vector2(16, 18),
+        Vector2(18, 3), Vector2(12, -12)
+    ]), ink)
+    draw_colored_polygon(PackedVector2Array([
+        Vector2(-11, -11), Vector2(-16, 4), Vector2(-13, 15),
+        Vector2(-8, 12), Vector2(-2, 17), Vector2(4, 14),
+        Vector2(10, 12), Vector2(13, 15), Vector2(16, 3),
+        Vector2(11, -11)
+    ]), cloak_edge)
+    draw_colored_polygon(PackedVector2Array([
+        Vector2(-8, -7), Vector2(-12, 5), Vector2(-6, 13),
+        Vector2(7, 13), Vector2(12, 5), Vector2(8, -7)
+    ]), cloak)
+
+    # Leather chest armor, belt, and steel shoulder plates.
+    draw_colored_polygon(PackedVector2Array([
+        Vector2(-10, -2), Vector2(10, -2), Vector2(9, 10), Vector2(-9, 10)
+    ]), ink)
+    draw_colored_polygon(PackedVector2Array([
+        Vector2(-8, -1), Vector2(0, 3), Vector2(8, -1),
+        Vector2(6, 9), Vector2(-6, 9)
+    ]), armor)
+    draw_line(Vector2(-8, 9), Vector2(8, 9), Color("a17e6c"), 3.0)
+    draw_line(Vector2(-1, 9), Vector2(2, 9), silver, 2.0)
+    draw_circle(Vector2(-11, -3), 5.0, ink)
+    draw_circle(Vector2(-11, -4), 3.8, silver)
+    draw_circle(Vector2(11, -3), 5.0, ink)
+    draw_circle(Vector2(11, -4), 3.8, armor)
+
+    # Hood / face. A purple outline makes the silhouette recognizable.
+    draw_circle(Vector2(0, -8), 11.5, ink)
+    draw_circle(Vector2(0, -8), 10.0, Color("765088"))
+    draw_circle(Vector2(0, -7), 8.0, Color("282133"))
+    draw_colored_polygon(PackedVector2Array([
+        Vector2(-6, -5), Vector2(6, -5), Vector2(4, 0), Vector2(-4, 0)
+    ]), Color("b99880"))
+    draw_line(Vector2(-4, -4), Vector2(-1, -4), glow, 1.3)
+    draw_line(Vector2(1, -4), Vector2(4, -4), glow, 1.3)
+    draw_line(Vector2(-8, -13), Vector2(0, -18), purple, 1.5)
+    draw_line(Vector2(0, -18), Vector2(8, -13), purple, 1.5)
+
+    # Glowing amethyst clasp on the chest.
+    draw_colored_polygon(PackedVector2Array([
+        Vector2(0, 1), Vector2(3, 5), Vector2(0, 9), Vector2(-3, 5)
+    ]), purple)
+    draw_line(Vector2(0, 2), Vector2(0, 7), glow, 1.0)
+
+    # Short sword in the right hand. The purple gem matches the game's logo.
+    # During an attack the sword shifts forward slightly.
+    var sword_y: float = -2.0 if _attack_flash_remaining > 0.0 else 3.0
+    draw_line(Vector2(13, sword_y), Vector2(17, 13 + sword_y), ink, 5.0)
+    draw_line(Vector2(13, 7 + sword_y), Vector2(21, 7 + sword_y), silver, 3.0)
+    draw_colored_polygon(PackedVector2Array([
+        Vector2(15, 11 + sword_y), Vector2(21, 11 + sword_y),
+        Vector2(20, 26 + sword_y), Vector2(18, 30 + sword_y)
+    ]), silver)
+    draw_line(Vector2(18, 13 + sword_y), Vector2(18, 26 + sword_y), purple, 1.6)
+    draw_circle(Vector2(17, 9 + sword_y), 2.0, glow)
+
+    # A bright slash appears when attacking. This is visual only; the actual
+    # hit detection above still uses the original attack shape and damage.
     if _attack_flash_remaining > 0.0 and not is_dead:
-        draw_arc(facing_direction * attack_reach, attack_radius, 0.0, TAU, 30, Color("f2d36c"), 4.0, true)
+        draw_arc(Vector2(0, 1), 35.0, 0.28, PI - 0.28, 22, Color(0.73, 0.34, 1.0, 0.55), 6.0, true)
+        draw_arc(Vector2(0, 1), 35.0, 0.28, PI - 0.28, 22, glow, 2.3, true)
+
+    # Visual feedback when damaged or dead; no changes to health logic.
+    if _invulnerability_remaining > 0.0 and int(_invulnerability_remaining * 12.0) % 2 == 0:
+        draw_circle(Vector2(0, -1), 14.0, Color(0.9, 0.5, 1.0, 0.25))
+    if is_dead:
+        draw_circle(Vector2.ZERO, 20.0, Color(0.07, 0.06, 0.09, 0.55))
+
+    draw_set_transform()  # Reset for any future drawing code.
