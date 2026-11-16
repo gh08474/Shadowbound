@@ -1,0 +1,133 @@
+[gd_scene format=3 uid="uid://paxiuq57pgpa"]
+
+[ext_resource type="Script" uid="uid://ca7khmr4m2saa" path="res://world/dungeon_floor.gd" id="1_i5ud7"]
+[ext_resource type="PackedScene" uid="uid://ce8cnn8wsqpup" path="res://health_pickup.tscn" id="2_vy6am"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oygij"]
+size = Vector2(1152, 40)
+
+[node name="GameScene" type="Node2D" unique_id=598046805]
+
+[node name="Walls" type="Node2D" parent="." unique_id=644645917]
+
+[node name="Boundary" type="StaticBody2D" parent="Walls" unique_id=1290001885]
+position = Vector2(576, 20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Boundary" unique_id=672739504]
+shape = SubResource("RectangleShape2D_oygij")
+
+[node name="LeftWall" type="StaticBody2D" parent="Walls" unique_id=1927615419]
+position = Vector2(20, 324)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/LeftWall" unique_id=621957043]
+shape = SubResource("RectangleShape2D_oygij")
+
+[node name="RightWall" type="StaticBody2D" parent="Walls" unique_id=1472525212]
+position = Vector2(1132, 324)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/RightWall" unique_id=1735825964]
+shape = SubResource("RectangleShape2D_oygij")
+
+[node name="BottomWall" type="StaticBody2D" parent="Walls" unique_id=523817048]
+position = Vector2(576, 628)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/BottomWall" unique_id=507210297]
+shape = SubResource("RectangleShape2D_oygij")
+
+[node name="StoneDecoration1" type="ColorRect" parent="Walls" unique_id=1940750257]
+offset_left = 180.0
+offset_top = 150.0
+offset_right = 208.0
+offset_bottom = 168.0
+color = Color(0.46666667, 0.44705883, 0.49019608, 1)
+
+[node name="StoneDecoration2" type="ColorRect" parent="Walls" unique_id=1196729176]
+offset_left = 450.0
+offset_top = 220.0
+offset_right = 478.0
+offset_bottom = 238.0
+color = Color(0.38431373, 0.37254903, 0.41568628, 1)
+
+[node name="StoneDecoration3" type="ColorRect" parent="Walls" unique_id=793320163]
+offset_left = 750.0
+offset_top = 130.0
+offset_right = 778.0
+offset_bottom = 148.0
+color = Color(0.46666667, 0.44313726, 0.49019608, 1)
+
+[node name="StoneDecoration4" type="ColorRect" parent="Walls" unique_id=1084216143]
+offset_left = 930.0
+offset_top = 400.0
+offset_right = 958.0
+offset_bottom = 418.0
+color = Color(0.33333334, 0.3137255, 0.37254903, 1)
+
+[node name="DungeonFloor" type="ColorRect" parent="." unique_id=1538430666]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1152.0
+offset_bottom = 648.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.16078432, 0.14901961, 0.2, 1)
+script = ExtResource("1_i5ud7")
+
+[node name="TopWallVisual" type="ColorRect" parent="." unique_id=334657095]
+offset_right = 1152.0
+offset_bottom = 40.0
+color = Color(0.27058825, 0.2509804, 0.32156864, 1)
+
+[node name="TopWallDetail" type="ColorRect" parent="." unique_id=278562648]
+offset_top = 34.0
+offset_right = 1152.0
+offset_bottom = 40.0
+color = Color(0.46666667, 0.4392157, 0.5019608, 1)
+
+[node name="LeftWallDetail" type="ColorRect" parent="." unique_id=687164590]
+offset_left = 34.0
+offset_top = 40.0
+offset_right = 40.0
+offset_bottom = 608.0
+color = Color(0.46666667, 0.4392157, 0.5019608, 1)
+
+[node name="RightWallDetail" type="ColorRect" parent="." unique_id=158663992]
+offset_left = 1112.0
+offset_top = 40.0
+offset_right = 1118.0
+offset_bottom = 608.0
+color = Color(0.46666667, 0.4392157, 0.5019608, 1)
+
+[node name="BottomWallDetail" type="ColorRect" parent="." unique_id=2028037222]
+offset_top = 642.0
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.46666667, 0.4392157, 0.5019608, 1)
+
+[node name="LeftWallVisual" type="ColorRect" parent="." unique_id=903500259]
+offset_top = 40.0
+offset_right = 40.0
+offset_bottom = 608.0
+color = Color(0.27058825, 0.2509804, 0.32156864, 1)
+
+[node name="RightWallVisual" type="ColorRect" parent="." unique_id=423549291]
+offset_left = 1112.0
+offset_top = 40.0
+offset_right = 1152.0
+offset_bottom = 608.0
+color = Color(0.27058825, 0.2509804, 0.32156864, 1)
+
+[node name="BottomWallVisual" type="ColorRect" parent="." unique_id=602205352]
+offset_top = 608.0
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.27058825, 0.2509804, 0.32156864, 1)
+
+[node name="HealthPickup" parent="." unique_id=1297837892 instance=ExtResource("2_vy6am")]
+position = Vector2(300, 250)
+
+[node name="HealthPickup2" parent="." unique_id=453102329 instance=ExtResource("2_vy6am")]
+position = Vector2(800, 400)
+
+[node name="HealthPickup3" parent="." unique_id=912478018 instance=ExtResource("2_vy6am")]
+position = Vector2(575, 500)
