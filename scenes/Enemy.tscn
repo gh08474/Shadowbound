@@ -10,7 +10,7 @@ size = Vector2(32, 32)
 radius = 75.0
 
 [node name="Enemy" type="CharacterBody2D" unique_id=1221709166]
-collision_layer = 2
+collision_layer = 4
 collision_mask = 0
 script = ExtResource("1_3gvst")
 

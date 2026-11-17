@@ -89,7 +89,7 @@ func _perform_attack() -> void:
 	for hit in hits:
 		var enemy: Node = hit.get("collider") as Node
 		if enemy != null and enemy.is_in_group("enemies") and enemy.has_method("take_damage"):
-			enemy.take_damage(attack_damage)
+			enemy.take_damage(attack_damage, position)
 
 
 func take_damage(amount: int) -> void:
