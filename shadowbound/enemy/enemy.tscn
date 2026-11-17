@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://c31xelktka535"]
+
+[ext_resource type="Texture2D" uid="uid://dph8cwjtl77qt" path="res://enemy/enemy.png" id="1_2mvqj"]
+[ext_resource type="Script" uid="uid://5qgdpcdaquoo" path="res://enemy/enemy.gd" id="1_ofsxj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sjvhc"]
+size = Vector2(32, 32)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sjvhc"]
+radius = 100.005
+
+[node name="Enemy" type="CharacterBody2D" unique_id=1526515138]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_ofsxj")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1848223769]
+texture = ExtResource("1_2mvqj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2019604887]
+shape = SubResource("RectangleShape2D_sjvhc")
+
+[node name="Sight" type="Area2D" parent="." unique_id=1660179594]
+
+[node name="Range" type="CollisionShape2D" parent="Sight" unique_id=2090494798]
+shape = SubResource("CircleShape2D_sjvhc")
+
+[connection signal="body_entered" from="Sight" to="." method="_on_sight_body_entered"]
+[connection signal="body_exited" from="Sight" to="." method="_on_sight_body_exited"]
