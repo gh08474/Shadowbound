@@ -89,7 +89,7 @@ func _perform_attack() -> void:
 	for hit in hits:
 		var enemy: Node = hit.get("collider") as Node
 		if enemy != null and enemy.is_in_group("enemies") and enemy.has_method("take_damage"):
-			enemy.take_damage(attack_damage, position)
+			enemy.take_damage(attack_damage, global_position)
 
 
 func take_damage(amount: int) -> void:
@@ -224,4 +224,4 @@ func _draw() -> void:
 	if is_dead:
 		draw_circle(Vector2.ZERO, 20.0, Color(0.07, 0.06, 0.09, 0.55))
 
-	draw_set_transform()  # Reset for any future drawing code.
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)  # Restore default drawing transform.

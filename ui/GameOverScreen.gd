@@ -1,7 +1,7 @@
 extends Control
 
 ## Path to the main playable level scene (update if the main scene is named differently) (can be done in inspector)
-@export_file("*.tscn") var main_game_scene: String = "res://GameScene.tscn"
+@export_file("*.tscn") var main_game_scene: String = "res://world/GameScene.tscn"
 ## Path to the start screen scene
 @export_file("*.tscn") var start_screen_scene: String = "res://ui/StartScreen.tscn"
 

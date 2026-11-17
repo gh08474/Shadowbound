@@ -1,11 +1,17 @@
-
 extends Area2D
+## Nathan's health pickup, now visible and connected to the player.
+@export var heal_amount: int = 2
 
-@export var heal_amount: int = 25
+func _ready() -> void:
+    body_entered.connect(_on_body_entered)
+    queue_redraw()
 
 func _on_body_entered(body: Node2D) -> void:
-	if body.is_in_group("player") and body.has_method("heal"):
-		var healed: bool = body.heal(heal_amount)
+    if body.is_in_group("player") and body.has_method("heal"):
+        if body.heal(heal_amount):
+            queue_free()
 
-		if healed:
-			queue_free()
+func _draw() -> void:
+    draw_circle(Vector2.ZERO, 14.0, Color("278e65"))
+    draw_rect(Rect2(-3.0, -9.0, 6.0, 18.0), Color("e4fff0"))
+    draw_rect(Rect2(-9.0, -3.0, 18.0, 6.0), Color("e4fff0"))
