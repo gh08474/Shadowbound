@@ -1,7 +1,7 @@
 extends Control
 
 ## Path to the main playable level scene (update if the main scene is named differently) (can be done in inspector)
-@export_file("*.tscn") var main_game_scene: String = "res://GameScene.tscn"
+@export_file("*.tscn") var main_game_scene: String = "res://world/GameScene.tscn"
 
 @onready var start_button: Button = $CenterContainer/VBoxContainer/StartButton
 @onready var quit_button: Button = $CenterContainer/VBoxContainer/QuitButton
