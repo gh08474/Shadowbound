@@ -11,7 +11,7 @@ script = ExtResource("1_1x8ju")
 [node name="HealthBar" type="ProgressBar" parent="." unique_id=812605383]
 offset_left = 23.0
 offset_top = 11.0
-offset_right = 122.0
-offset_bottom = 38.0
+offset_right = 175.0
+offset_bottom = 32.0
 theme_override_styles/fill = SubResource("StyleBoxFlat_462kf")
 value = 100.0

@@ -25,6 +25,10 @@ var _attack_flash_remaining: float = 0.0
 var _invulnerability_remaining: float = 0.0
 var _attack_shape: CircleShape2D = CircleShape2D.new()
 var _walk_time: float = 0.0
+var _dash_remaining: float = 0.0
+var _dash_cooldown: float = 0.0
+var _dash_held: bool = false
+var _dash_direction: Vector2 = Vector2.DOWN
 
 
 func _ready() -> void:
@@ -38,6 +42,8 @@ func _physics_process(delta: float) -> void:
 	_cooldown_remaining = maxf(0.0, _cooldown_remaining - delta)
 	_attack_flash_remaining = maxf(0.0, _attack_flash_remaining - delta)
 	_invulnerability_remaining = maxf(0.0, _invulnerability_remaining - delta)
+	_dash_remaining = maxf(0.0, _dash_remaining - delta)
+	_dash_cooldown = maxf(0.0, _dash_cooldown - delta)
 
 	if is_dead or not controls_enabled:
 		velocity = Vector2.ZERO
@@ -61,10 +67,20 @@ func _physics_process(delta: float) -> void:
 	if direction.length_squared() > 0.0:
 		_walk_time += delta * 10.0
 		facing_direction = direction.normalized()
+	# Shift starts one short dash; holding it does not repeatedly trigger it.
+	var dash_pressed := Input.is_physical_key_pressed(KEY_SHIFT)
+	if dash_pressed and not _dash_held and _dash_cooldown <= 0.0:
+		_dash_direction = direction.normalized() if direction.length_squared() > 0.0 else facing_direction
+		_dash_remaining = 0.18
+		_dash_cooldown = 1.0
+	_dash_held = dash_pressed
+	if _dash_remaining > 0.0:
+		velocity = _dash_direction * 530.0
+		facing_direction = _dash_direction
 	move_and_slide() # Uses the CollisionShape2D to prevent walking through walls.
 
 	# Holding Space or J attacks repeatedly, limited by the cooldown.
-	if (Input.is_physical_key_pressed(KEY_SPACE) or Input.is_physical_key_pressed(KEY_J)) and _cooldown_remaining <= 0.0:
+	if (Input.is_physical_key_pressed(KEY_SPACE) or Input.is_physical_key_pressed(KEY_J)) and _cooldown_remaining <= 0.0 and _dash_remaining <= 0.0:
 		_perform_attack()
 	queue_redraw()
 
@@ -87,14 +103,17 @@ func _perform_attack() -> void:
 
 	var hits: Array[Dictionary] = get_world_2d().direct_space_state.intersect_shape(query, 16)
 	for hit in hits:
-		var enemy: Node = hit.get("collider") as Node
+		var enemy = hit.get("collider") as Node2D
 		if enemy != null and enemy.is_in_group("enemies") and enemy.has_method("take_damage"):
-			enemy.take_damage(attack_damage, global_position)
+			# Prevent attacks from passing through solid dungeon walls.
+			var wall_query := PhysicsRayQueryParameters2D.create(global_position, enemy.global_position, 1)
+			if get_world_2d().direct_space_state.intersect_ray(wall_query).is_empty():
+				enemy.take_damage(attack_damage, global_position)
 
 
 func take_damage(amount: int) -> void:
 	# Called by enemy attacks or damaging objects.
-	if is_dead or _invulnerability_remaining > 0.0 or amount <= 0:
+	if is_dead or _invulnerability_remaining > 0.0 or _dash_remaining > 0.0 or amount <= 0:
 		return
 	var previous_health: int = health
 	health = maxi(0, health - amount)
@@ -124,6 +143,8 @@ func _draw() -> void:
 	# The design rotates to match the player's current movement direction.
 	var facing_angle: float = facing_direction.angle() - PI / 2.0
 
+	if _dash_remaining > 0.0:
+		draw_circle(-_dash_direction * 16.0, 18.0, Color(0.7, 0.4, 1.0, 0.30))
 	# Ground shadow stays below the character to make the shape readable.
 	draw_circle(Vector2(1, 7), 15.0, Color(0.03, 0.02, 0.07, 0.30))
 	draw_set_transform(Vector2.ZERO, facing_angle)

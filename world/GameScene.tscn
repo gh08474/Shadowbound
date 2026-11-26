@@ -20,17 +20,16 @@ size = Vector2(40, 648)
 
 [node name="GameScene" type="Node2D" unique_id=598046805]
 script = ExtResource("7_manager")
+level_number = 1
+exit_position = Vector2(1040, 320)
 
 [node name="DungeonFloor" type="ColorRect" parent="." unique_id=1538430666]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
 offset_right = 1152.0
 offset_bottom = 648.0
-grow_horizontal = 2
-grow_vertical = 2
+mouse_filter = 2
 color = Color(0.125, 0.119, 0.168, 1)
 script = ExtResource("1_i5ud7")
+dungeon_theme = 0
 
 [node name="Walls" type="Node2D" parent="." unique_id=644645917]
 
@@ -131,30 +130,36 @@ position = Vector2(360, 165)
 
 [node name="RuinedWall1" parent="." instance=ExtResource("10_barricade")]
 position = Vector2(460, 90)
+rotation = 0
 
 [node name="RuinedWall2" parent="." instance=ExtResource("10_barricade")]
 position = Vector2(690, 559)
+rotation = 0
 
-[node name="HealthPickup" parent="." unique_id=1297837892 instance=ExtResource("2_vy6am")]
+[node name="RuinedWall3" parent="." instance=ExtResource("10_barricade")]
+position = Vector2(550, 340)
+rotation = 1.57079632679
+
+[node name="HealthPickup1" parent="." instance=ExtResource("2_vy6am")]
 position = Vector2(300, 250)
 
-[node name="HealthPickup2" parent="." unique_id=453102329 instance=ExtResource("2_vy6am")]
+[node name="HealthPickup2" parent="." instance=ExtResource("2_vy6am")]
 position = Vector2(800, 400)
-
-[node name="HealthPickup3" parent="." unique_id=912478018 instance=ExtResource("2_vy6am")]
-position = Vector2(575, 500)
 
 [node name="Player" parent="." instance=ExtResource("3_player")]
 position = Vector2(130, 335)
 
-[node name="EnemyOne" parent="." instance=ExtResource("4_enemy")]
+[node name="Enemy1" parent="." instance=ExtResource("4_enemy")]
 position = Vector2(460, 205)
+enemy_type = 0
 
-[node name="EnemyTwo" parent="." instance=ExtResource("4_enemy")]
+[node name="Enemy2" parent="." instance=ExtResource("4_enemy")]
 position = Vector2(775, 420)
+enemy_type = 0
 
-[node name="Boss" parent="." instance=ExtResource("5_boss")]
-position = Vector2(962, 300)
+[node name="Enemy3" parent="." instance=ExtResource("4_enemy")]
+position = Vector2(960, 220)
+enemy_type = 1
 
 [node name="HUD" parent="." instance=ExtResource("6_hud")]
 

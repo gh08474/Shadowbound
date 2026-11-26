@@ -1,0 +1,157 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/dungeon_floor.gd" id="1_i5ud7"]
+[ext_resource type="PackedScene" path="res://world/HealthPickup.tscn" id="2_vy6am"]
+
+[ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://scenes/Enemy.tscn" id="4_enemy"]
+[ext_resource type="PackedScene" path="res://scenes/Boss.tscn" id="5_boss"]
+[ext_resource type="PackedScene" path="res://ui/HUD.tscn" id="6_hud"]
+[ext_resource type="Script" path="res://world/game_scene.gd" id="7_manager"]
+[ext_resource type="PackedScene" path="res://world/StonePillar.tscn" id="8_pillar"]
+[ext_resource type="PackedScene" path="res://world/WoodenCrate.tscn" id="9_crate"]
+[ext_resource type="PackedScene" path="res://world/RuinedWall.tscn" id="10_barricade"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oygij"]
+size = Vector2(1152, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_side"]
+size = Vector2(40, 648)
+
+[node name="Level3" type="Node2D"]
+script = ExtResource("7_manager")
+level_number = 3
+exit_position = Vector2(1040, 320)
+
+[node name="DungeonFloor" type="ColorRect" parent="."]
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+color = Color(0.19, 0.105, 0.145, 1)
+script = ExtResource("1_i5ud7")
+dungeon_theme = 2
+
+[node name="Walls" type="Node2D" parent="."]
+
+[node name="Boundary" type="StaticBody2D" parent="Walls"]
+position = Vector2(576, 20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Boundary"]
+shape = SubResource("RectangleShape2D_oygij")
+
+[node name="LeftWall" type="StaticBody2D" parent="Walls"]
+position = Vector2(20, 324)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/LeftWall"]
+shape = SubResource("RectangleShape2D_side")
+
+[node name="RightWall" type="StaticBody2D" parent="Walls"]
+position = Vector2(1132, 324)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/RightWall"]
+shape = SubResource("RectangleShape2D_side")
+
+[node name="BottomWall" type="StaticBody2D" parent="Walls"]
+position = Vector2(576, 628)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/BottomWall"]
+shape = SubResource("RectangleShape2D_oygij")
+
+[node name="TopWallVisual" type="ColorRect" parent="."]
+offset_right = 1152.0
+offset_bottom = 40.0
+color = Color(0.37, 0.22, 0.28, 1)
+
+[node name="TopWallDetail" type="ColorRect" parent="."]
+offset_top = 34.0
+offset_right = 1152.0
+offset_bottom = 40.0
+color = Color(0.46666667, 0.4392157, 0.5019608, 1)
+
+[node name="LeftWallDetail" type="ColorRect" parent="."]
+offset_left = 34.0
+offset_top = 40.0
+offset_right = 40.0
+offset_bottom = 608.0
+color = Color(0.46666667, 0.4392157, 0.5019608, 1)
+
+[node name="RightWallDetail" type="ColorRect" parent="."]
+offset_left = 1112.0
+offset_top = 40.0
+offset_right = 1118.0
+offset_bottom = 608.0
+color = Color(0.46666667, 0.4392157, 0.5019608, 1)
+
+[node name="BottomWallDetail" type="ColorRect" parent="."]
+offset_top = 642.0
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.46666667, 0.4392157, 0.5019608, 1)
+
+[node name="LeftWallVisual" type="ColorRect" parent="."]
+offset_top = 40.0
+offset_right = 40.0
+offset_bottom = 608.0
+color = Color(0.37, 0.22, 0.28, 1)
+
+[node name="RightWallVisual" type="ColorRect" parent="."]
+offset_left = 1112.0
+offset_top = 40.0
+offset_right = 1152.0
+offset_bottom = 608.0
+color = Color(0.37, 0.22, 0.28, 1)
+
+[node name="BottomWallVisual" type="ColorRect" parent="."]
+offset_top = 608.0
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.37, 0.22, 0.28, 1)
+
+[node name="StonePillar1" parent="." instance=ExtResource("8_pillar")]
+position = Vector2(330, 145)
+
+[node name="StonePillar2" parent="." instance=ExtResource("8_pillar")]
+position = Vector2(330, 503)
+
+[node name="StonePillar3" parent="." instance=ExtResource("8_pillar")]
+position = Vector2(630, 125)
+
+[node name="StonePillar4" parent="." instance=ExtResource("8_pillar")]
+position = Vector2(630, 523)
+
+[node name="StonePillar5" parent="." instance=ExtResource("8_pillar")]
+position = Vector2(1000, 145)
+
+[node name="StonePillar6" parent="." instance=ExtResource("8_pillar")]
+position = Vector2(1000, 503)
+
+[node name="RuinedWall1" parent="." instance=ExtResource("10_barricade")]
+position = Vector2(500, 110)
+rotation = 0
+
+[node name="RuinedWall2" parent="." instance=ExtResource("10_barricade")]
+position = Vector2(500, 538)
+rotation = 0
+
+[node name="HealthPickup1" parent="." instance=ExtResource("2_vy6am")]
+position = Vector2(210, 210)
+
+[node name="HealthPickup2" parent="." instance=ExtResource("2_vy6am")]
+position = Vector2(210, 438)
+
+[node name="HealthPickup3" parent="." instance=ExtResource("2_vy6am")]
+position = Vector2(900, 500)
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+position = Vector2(135, 324)
+
+[node name="Boss" parent="." instance=ExtResource("5_boss")]
+position = Vector2(850, 324)
+detection_radius = 1400.0
+max_health = 16
+
+[node name="HUD" parent="." instance=ExtResource("6_hud")]
+
+[node name="WorldCamera" type="Camera2D" parent="."]
+position = Vector2(576, 324)
+enabled = true
