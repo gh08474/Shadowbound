@@ -48,6 +48,22 @@ size_flags_horizontal = 4
 theme_override_fonts/font = ExtResource("1_rte7b")
 text = "Start Game"
 
+[node name="Subtitle" type="Label" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+text = "THREE DUNGEONS  /  ONE SHADOW KING"
+horizontal_alignment = 1
+
+[node name="ControlsButton" type="Button" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Controls"
+
+[node name="ControlsText" type="Label" parent="CenterContainer/VBoxContainer"]
+visible = false
+layout_mode = 2
+text = "WASD / Arrow keys: Move\nSpace / J: Sword attack\nShift: Dodge\nEsc: Pause\nClear each room to unlock the exit."
+horizontal_alignment = 1
+
 [node name="QuitButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1188354546]
 layout_mode = 2
 size_flags_horizontal = 4

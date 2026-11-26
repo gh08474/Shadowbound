@@ -12,6 +12,7 @@ func _ready() -> void:
 	
 	start_button.pressed.connect(_on_start_pressed)
 	quit_button.pressed.connect(_on_quit_pressed)
+	$CenterContainer/VBoxContainer/ControlsButton.pressed.connect(_toggle_controls)
 	
 	# Highlight StartButton automatically for controlling via keyboard
 	start_button.grab_focus()
@@ -24,3 +25,7 @@ func _on_start_pressed() -> void:
 
 func _on_quit_pressed() -> void:
 	get_tree().quit()
+
+func _toggle_controls() -> void:
+	var controls = $CenterContainer/VBoxContainer/ControlsText
+	controls.visible = not controls.visible
