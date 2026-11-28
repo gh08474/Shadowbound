@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://0tq3youeegxp" path="res://ui/VictoryScreen.gd" id="1_f88p8"]
 [ext_resource type="FontFile" uid="uid://c53jjy1doelt" path="res://ui/IMMORTAL.ttf" id="2_6j8wp"]
+[ext_resource type="AudioStream" uid="uid://cxy7lnwkl0xuq" path="res://sfx/deuslower-dark-fantasy-ambient-dungeon-synthpiano-verse-248214.mp3" id="3_6j8wp"]
 
 [node name="VictoryScreen" type="Control" unique_id=1452080571]
 layout_mode = 3
@@ -63,3 +64,7 @@ size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0.9490196, 0.7882353, 0.29803923, 1)
 theme_override_fonts/font = ExtResource("2_6j8wp")
 text = "Quit"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1731811950]
+stream = ExtResource("3_6j8wp")
+autoplay = true

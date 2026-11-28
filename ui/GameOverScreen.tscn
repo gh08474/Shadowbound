@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d3dvvjqoeo2b0" path="res://ui/GameOverScreen.gd" id="1_o4fp0"]
 [ext_resource type="FontFile" uid="uid://c53jjy1doelt" path="res://ui/IMMORTAL.ttf" id="2_6l1k3"]
+[ext_resource type="AudioStream" uid="uid://cxy7lnwkl0xuq" path="res://sfx/deuslower-dark-fantasy-ambient-dungeon-synthpiano-verse-248214.mp3" id="3_6l1k3"]
 
 [node name="GameOverScreen" type="Control" unique_id=1452080571]
 layout_mode = 3
@@ -63,3 +64,7 @@ size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0.7411765, 0.1254902, 0.2, 1)
 theme_override_fonts/font = ExtResource("2_6l1k3")
 text = "Quit"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=357995728]
+stream = ExtResource("3_6l1k3")
+autoplay = true

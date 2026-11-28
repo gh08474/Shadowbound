@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dodore3y2lfcq" path="res://ui/StartScreen.gd" id="1_p5me2"]
 [ext_resource type="FontFile" uid="uid://c53jjy1doelt" path="res://ui/IMMORTAL.ttf" id="1_rte7b"]
+[ext_resource type="AudioStream" uid="uid://cxy7lnwkl0xuq" path="res://sfx/deuslower-dark-fantasy-ambient-dungeon-synthpiano-verse-248214.mp3" id="3_enn3t"]
 
 [node name="StartScreen" type="Control" unique_id=1452080571]
 layout_mode = 3
@@ -48,20 +49,26 @@ size_flags_horizontal = 4
 theme_override_fonts/font = ExtResource("1_rte7b")
 text = "Start Game"
 
-[node name="Subtitle" type="Label" parent="CenterContainer/VBoxContainer"]
+[node name="Subtitle" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1710351293]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("1_rte7b")
 text = "THREE DUNGEONS  /  ONE SHADOW KING"
 horizontal_alignment = 1
 
-[node name="ControlsButton" type="Button" parent="CenterContainer/VBoxContainer"]
+[node name="ControlsButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1086024377]
 layout_mode = 2
 size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("1_rte7b")
 text = "Controls"
 
-[node name="ControlsText" type="Label" parent="CenterContainer/VBoxContainer"]
+[node name="ControlsText" type="Label" parent="CenterContainer/VBoxContainer" unique_id=722953003]
 visible = false
 layout_mode = 2
-text = "WASD / Arrow keys: Move\nSpace / J: Sword attack\nShift: Dodge\nEsc: Pause\nClear each room to unlock the exit."
+text = "WASD / Arrow keys: Move
+Space / J: Sword attack
+Shift: Dodge
+Esc: Pause
+Clear each room to unlock the exit."
 horizontal_alignment = 1
 
 [node name="QuitButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1188354546]
@@ -69,3 +76,7 @@ layout_mode = 2
 size_flags_horizontal = 4
 theme_override_fonts/font = ExtResource("1_rte7b")
 text = "Quit"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1958623778]
+stream = ExtResource("3_enn3t")
+autoplay = true
