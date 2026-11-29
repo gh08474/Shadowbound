@@ -15,6 +15,9 @@ signal died
 @export var attack_cooldown: float = 0.35
 @export var invulnerability_seconds: float = 0.75
 
+#This is a reference to the AudioStreamPlayer connected to the Player to play the attack sfx
+@onready var attack_sound_player: AudioStreamPlayer = $AttackSoundPlayer
+@onready var heal_sound_player: AudioStreamPlayer = $HealSoundPlayer
 var health: int = 5
 var facing_direction: Vector2 = Vector2.DOWN
 var controls_enabled: bool = true
@@ -88,6 +91,8 @@ func _physics_process(delta: float) -> void:
 func _perform_attack() -> void:
 	_cooldown_remaining = attack_cooldown
 	_attack_flash_remaining = 0.16
+	if attack_sound_player != null and attack_sound_player.stream != null:
+		attack_sound_player.play()
 	attacked.emit()
 
 	# Check a circle directly ahead of the player against enemy collision layer 3.
@@ -132,6 +137,8 @@ func heal(amount: int) -> bool:
 	if is_dead or amount <= 0 or health >= max_health:
 		return false
 	health = mini(max_health, health + amount)
+	if heal_sound_player != null and heal_sound_player.stream != null:
+		heal_sound_player.play()
 	health_changed.emit(health, max_health)
 	queue_redraw()
 	return true

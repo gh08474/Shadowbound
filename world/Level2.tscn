@@ -1,16 +1,15 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://c47es7u57hyhx"]
 
-[ext_resource type="Script" path="res://world/dungeon_floor.gd" id="1_i5ud7"]
+[ext_resource type="Script" uid="uid://ca7khmr4m2saa" path="res://world/dungeon_floor.gd" id="1_i5ud7"]
 [ext_resource type="PackedScene" path="res://world/HealthPickup.tscn" id="2_vy6am"]
-
-[ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="3_player"]
-[ext_resource type="PackedScene" path="res://scenes/Enemy.tscn" id="4_enemy"]
-[ext_resource type="PackedScene" path="res://scenes/Boss.tscn" id="5_boss"]
-[ext_resource type="PackedScene" path="res://ui/HUD.tscn" id="6_hud"]
-[ext_resource type="Script" path="res://world/game_scene.gd" id="7_manager"]
+[ext_resource type="PackedScene" uid="uid://c375ctkq8pu1c" path="res://scenes/Player.tscn" id="3_player"]
+[ext_resource type="PackedScene" uid="uid://urpn755sl8hv" path="res://scenes/Enemy.tscn" id="4_enemy"]
+[ext_resource type="PackedScene" uid="uid://dhbdx0l51ef05" path="res://ui/HUD.tscn" id="6_hud"]
+[ext_resource type="Script" uid="uid://ba6etpe4816ks" path="res://world/game_scene.gd" id="7_manager"]
 [ext_resource type="PackedScene" path="res://world/StonePillar.tscn" id="8_pillar"]
 [ext_resource type="PackedScene" path="res://world/WoodenCrate.tscn" id="9_crate"]
 [ext_resource type="PackedScene" path="res://world/RuinedWall.tscn" id="10_barricade"]
+[ext_resource type="AudioStream" uid="uid://dl2g3oqmjqih1" path="res://sfx/composiia-apostatas-177057.mp3" id="10_lg4m8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oygij"]
 size = Vector2(1152, 40)
@@ -18,12 +17,12 @@ size = Vector2(1152, 40)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_side"]
 size = Vector2(40, 648)
 
-[node name="Level2" type="Node2D"]
+[node name="Level2" type="Node2D" unique_id=380680753]
 script = ExtResource("7_manager")
 level_number = 2
 exit_position = Vector2(1040, 115)
 
-[node name="DungeonFloor" type="ColorRect" parent="."]
+[node name="DungeonFloor" type="ColorRect" parent="." unique_id=1538764183]
 offset_right = 1152.0
 offset_bottom = 648.0
 mouse_filter = 2
@@ -31,162 +30,164 @@ color = Color(0.095, 0.16, 0.155, 1)
 script = ExtResource("1_i5ud7")
 dungeon_theme = 1
 
-[node name="Walls" type="Node2D" parent="."]
+[node name="Walls" type="Node2D" parent="." unique_id=1544512753]
 
-[node name="Boundary" type="StaticBody2D" parent="Walls"]
+[node name="Boundary" type="StaticBody2D" parent="Walls" unique_id=355111604]
 position = Vector2(576, 20)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Boundary"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Boundary" unique_id=1035955639]
 shape = SubResource("RectangleShape2D_oygij")
 
-[node name="LeftWall" type="StaticBody2D" parent="Walls"]
+[node name="LeftWall" type="StaticBody2D" parent="Walls" unique_id=1295718974]
 position = Vector2(20, 324)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/LeftWall"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/LeftWall" unique_id=1479162953]
 shape = SubResource("RectangleShape2D_side")
 
-[node name="RightWall" type="StaticBody2D" parent="Walls"]
+[node name="RightWall" type="StaticBody2D" parent="Walls" unique_id=1140189754]
 position = Vector2(1132, 324)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/RightWall"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/RightWall" unique_id=53172916]
 shape = SubResource("RectangleShape2D_side")
 
-[node name="BottomWall" type="StaticBody2D" parent="Walls"]
+[node name="BottomWall" type="StaticBody2D" parent="Walls" unique_id=970288772]
 position = Vector2(576, 628)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/BottomWall"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/BottomWall" unique_id=985990618]
 shape = SubResource("RectangleShape2D_oygij")
 
-[node name="TopWallVisual" type="ColorRect" parent="."]
+[node name="TopWallVisual" type="ColorRect" parent="." unique_id=1780860410]
 offset_right = 1152.0
 offset_bottom = 40.0
 color = Color(0.19, 0.32, 0.31, 1)
 
-[node name="TopWallDetail" type="ColorRect" parent="."]
+[node name="TopWallDetail" type="ColorRect" parent="." unique_id=1665596254]
 offset_top = 34.0
 offset_right = 1152.0
 offset_bottom = 40.0
 color = Color(0.46666667, 0.4392157, 0.5019608, 1)
 
-[node name="LeftWallDetail" type="ColorRect" parent="."]
+[node name="LeftWallDetail" type="ColorRect" parent="." unique_id=1191604323]
 offset_left = 34.0
 offset_top = 40.0
 offset_right = 40.0
 offset_bottom = 608.0
 color = Color(0.46666667, 0.4392157, 0.5019608, 1)
 
-[node name="RightWallDetail" type="ColorRect" parent="."]
+[node name="RightWallDetail" type="ColorRect" parent="." unique_id=596765904]
 offset_left = 1112.0
 offset_top = 40.0
 offset_right = 1118.0
 offset_bottom = 608.0
 color = Color(0.46666667, 0.4392157, 0.5019608, 1)
 
-[node name="BottomWallDetail" type="ColorRect" parent="."]
+[node name="BottomWallDetail" type="ColorRect" parent="." unique_id=89489853]
 offset_top = 642.0
 offset_right = 1152.0
 offset_bottom = 648.0
 color = Color(0.46666667, 0.4392157, 0.5019608, 1)
 
-[node name="LeftWallVisual" type="ColorRect" parent="."]
+[node name="LeftWallVisual" type="ColorRect" parent="." unique_id=665284760]
 offset_top = 40.0
 offset_right = 40.0
 offset_bottom = 608.0
 color = Color(0.19, 0.32, 0.31, 1)
 
-[node name="RightWallVisual" type="ColorRect" parent="."]
+[node name="RightWallVisual" type="ColorRect" parent="." unique_id=1554319096]
 offset_left = 1112.0
 offset_top = 40.0
 offset_right = 1152.0
 offset_bottom = 608.0
 color = Color(0.19, 0.32, 0.31, 1)
 
-[node name="BottomWallVisual" type="ColorRect" parent="."]
+[node name="BottomWallVisual" type="ColorRect" parent="." unique_id=739181594]
 offset_top = 608.0
 offset_right = 1152.0
 offset_bottom = 648.0
 color = Color(0.19, 0.32, 0.31, 1)
 
-[node name="StonePillar1" parent="." instance=ExtResource("8_pillar")]
+[node name="StonePillar1" parent="." unique_id=1473463883 instance=ExtResource("8_pillar")]
 position = Vector2(220, 300)
 
-[node name="StonePillar2" parent="." instance=ExtResource("8_pillar")]
+[node name="StonePillar2" parent="." unique_id=1805172572 instance=ExtResource("8_pillar")]
 position = Vector2(595, 340)
 
-[node name="StonePillar3" parent="." instance=ExtResource("8_pillar")]
+[node name="StonePillar3" parent="." unique_id=1891066480 instance=ExtResource("8_pillar")]
 position = Vector2(930, 295)
 
-[node name="WoodenCrate1" parent="." instance=ExtResource("9_crate")]
+[node name="WoodenCrate1" parent="." unique_id=1944488611 instance=ExtResource("9_crate")]
 position = Vector2(200, 120)
 
-[node name="WoodenCrate2" parent="." instance=ExtResource("9_crate")]
+[node name="WoodenCrate2" parent="." unique_id=1332051017 instance=ExtResource("9_crate")]
 position = Vector2(580, 540)
 
-[node name="WoodenCrate3" parent="." instance=ExtResource("9_crate")]
+[node name="WoodenCrate3" parent="." unique_id=149779964 instance=ExtResource("9_crate")]
 position = Vector2(970, 490)
 
-[node name="RuinedWall1" parent="." instance=ExtResource("10_barricade")]
+[node name="RuinedWall1" parent="." unique_id=1981274780 instance=ExtResource("10_barricade")]
 position = Vector2(400, 120)
-rotation = 1.57079632679
+rotation = 1.5707964
 
-[node name="RuinedWall2" parent="." instance=ExtResource("10_barricade")]
+[node name="RuinedWall2" parent="." unique_id=2059372250 instance=ExtResource("10_barricade")]
 position = Vector2(400, 246)
-rotation = 1.57079632679
+rotation = 1.5707964
 
-[node name="RuinedWall3" parent="." instance=ExtResource("10_barricade")]
+[node name="RuinedWall3" parent="." unique_id=409787553 instance=ExtResource("10_barricade")]
 position = Vector2(400, 525)
-rotation = 1.57079632679
+rotation = 1.5707964
 
-[node name="RuinedWall4" parent="." instance=ExtResource("10_barricade")]
+[node name="RuinedWall4" parent="." unique_id=1478175491 instance=ExtResource("10_barricade")]
 position = Vector2(760, 125)
-rotation = 1.57079632679
+rotation = 1.5707964
 
-[node name="RuinedWall5" parent="." instance=ExtResource("10_barricade")]
+[node name="RuinedWall5" parent="." unique_id=151524931 instance=ExtResource("10_barricade")]
 position = Vector2(760, 399)
-rotation = 1.57079632679
+rotation = 1.5707964
 
-[node name="RuinedWall6" parent="." instance=ExtResource("10_barricade")]
+[node name="RuinedWall6" parent="." unique_id=287352949 instance=ExtResource("10_barricade")]
 position = Vector2(760, 525)
-rotation = 1.57079632679
+rotation = 1.5707964
 
-[node name="RuinedWall7" parent="." instance=ExtResource("10_barricade")]
+[node name="RuinedWall7" parent="." unique_id=691070625 instance=ExtResource("10_barricade")]
 position = Vector2(580, 130)
-rotation = 0
 
-[node name="HealthPickup1" parent="." instance=ExtResource("2_vy6am")]
+[node name="HealthPickup1" parent="." unique_id=1300057511 instance=ExtResource("2_vy6am")]
 position = Vector2(180, 435)
 
-[node name="HealthPickup2" parent="." instance=ExtResource("2_vy6am")]
+[node name="HealthPickup2" parent="." unique_id=1198817360 instance=ExtResource("2_vy6am")]
 position = Vector2(610, 240)
 
-[node name="HealthPickup3" parent="." instance=ExtResource("2_vy6am")]
+[node name="HealthPickup3" parent="." unique_id=719989539 instance=ExtResource("2_vy6am")]
 position = Vector2(960, 395)
 
-[node name="Player" parent="." instance=ExtResource("3_player")]
+[node name="Player" parent="." unique_id=1030697468 instance=ExtResource("3_player")]
 position = Vector2(120, 520)
 
-[node name="Enemy1" parent="." instance=ExtResource("4_enemy")]
+[node name="Enemy1" parent="." unique_id=1166222049 instance=ExtResource("4_enemy")]
 position = Vector2(250, 155)
 enemy_type = 1
 
-[node name="Enemy2" parent="." instance=ExtResource("4_enemy")]
+[node name="Enemy2" parent="." unique_id=2004159768 instance=ExtResource("4_enemy")]
 position = Vector2(550, 435)
-enemy_type = 0
 
-[node name="Enemy3" parent="." instance=ExtResource("4_enemy")]
+[node name="Enemy3" parent="." unique_id=701677536 instance=ExtResource("4_enemy")]
 position = Vector2(610, 180)
 enemy_type = 2
 
-[node name="Enemy4" parent="." instance=ExtResource("4_enemy")]
+[node name="Enemy4" parent="." unique_id=216032426 instance=ExtResource("4_enemy")]
 position = Vector2(960, 200)
 enemy_type = 2
 
-[node name="Enemy5" parent="." instance=ExtResource("4_enemy")]
+[node name="Enemy5" parent="." unique_id=589518864 instance=ExtResource("4_enemy")]
 position = Vector2(940, 555)
 enemy_type = 3
 
-[node name="HUD" parent="." instance=ExtResource("6_hud")]
+[node name="HUD" parent="." unique_id=467494447 instance=ExtResource("6_hud")]
 
-[node name="WorldCamera" type="Camera2D" parent="."]
+[node name="WorldCamera" type="Camera2D" parent="." unique_id=1746307211]
 position = Vector2(576, 324)
-enabled = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1718891045]
+stream = ExtResource("10_lg4m8")
+volume_db = -5.0
+autoplay = true

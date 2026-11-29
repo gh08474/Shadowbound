@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ca7khmr4m2saa" path="res://world/dungeon_floor.gd" id="1_i5ud7"]
 [ext_resource type="PackedScene" path="res://world/HealthPickup.tscn" id="2_vy6am"]
-[ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="3_player"]
+[ext_resource type="PackedScene" uid="uid://c375ctkq8pu1c" path="res://scenes/Player.tscn" id="3_player"]
 [ext_resource type="PackedScene" uid="uid://urpn755sl8hv" path="res://scenes/Enemy.tscn" id="4_enemy"]
 [ext_resource type="PackedScene" uid="uid://dhbdx0l51ef05" path="res://ui/HUD.tscn" id="6_hud"]
 [ext_resource type="Script" uid="uid://ba6etpe4816ks" path="res://world/game_scene.gd" id="7_manager"]
@@ -160,4 +160,5 @@ position = Vector2(576, 324)
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=94640155]
 stream = ExtResource("10_3oday")
+volume_db = -5.0
 autoplay = true

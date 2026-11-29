@@ -1,18 +1,27 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://c375ctkq8pu1c"]
 
-[ext_resource type="Script" path="res://scripts/player.gd" id="1_player"]
+[ext_resource type="Script" uid="uid://c8c2fj6gvp7wo" path="res://scripts/player.gd" id="1_player"]
+[ext_resource type="AudioStream" uid="uid://b1m84hbhfanyv" path="res://sfx/attackSound.mp3" id="2_v6fml"]
+[ext_resource type="AudioStream" uid="uid://co54ue3aw24kf" path="res://sfx/healSound.mp3" id="3_3li8b"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_player"]
 radius = 13.0
 
-[node name="Player" type="CharacterBody2D" groups=["player"]]
+[node name="Player" type="CharacterBody2D" unique_id=1807956334 groups=["player"]]
 collision_layer = 2
 collision_mask = 5
 motion_mode = 1
 script = ExtResource("1_player")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1977284288]
 shape = SubResource("CircleShape2D_player")
 
-[node name="Camera2D" type="Camera2D" parent="."]
-enabled = true
+[node name="Camera2D" type="Camera2D" parent="." unique_id=220238528]
+
+[node name="AttackSoundPlayer" type="AudioStreamPlayer" parent="." unique_id=86939593]
+stream = ExtResource("2_v6fml")
+volume_db = -25.0
+
+[node name="HealSoundPlayer" type="AudioStreamPlayer" parent="." unique_id=868437953]
+stream = ExtResource("3_3li8b")
+volume_db = -10.0
